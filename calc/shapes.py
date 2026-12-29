@@ -1,4 +1,4 @@
-from calc.core import halve, scale
+from calc.core import halve, scale, triple
 
 
 class A:
@@ -14,3 +14,8 @@ class B:
 class C:
     def run(self):
         return halve(4)
+
+
+class D:
+    def run(self):
+        return triple(2)

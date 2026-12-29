@@ -1,6 +1,6 @@
 from calc import shapes
 
-KINDS = {"a": "A", "b": "B", "c": "C"}
+KINDS = {"a": "A", "b": "B", "c": "C", "d": "D"}
 
 
 def make(kind):
