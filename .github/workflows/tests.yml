@@ -27,6 +27,8 @@ jobs:
       - name: Lag (experiment knob)
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[slow-record]')
         run: sleep 300
+      - name: Tree state before Auryn
+        run: git status --porcelain; echo "porcelain-lines=$(git status --porcelain | wc -l)"
       - id: auryn
         uses: FalkorDB/auryn-test-impact@v1
         continue-on-error: true
