@@ -11,7 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Graph cache entries before
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: gh api "repos/${{ github.repository }}/actions/caches?per_page=100" --jq '.actions_caches[] | [.key, .ref, .created_at] | @tsv'
       - uses: actions/checkout@v4
       - id: auryn
@@ -24,5 +25,6 @@ jobs:
           REF: ${{ github.ref }}
         run: echo "ref=$REF outcome=$OUTCOME"; echo "$O"
       - name: Graph cache entries after
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: gh api "repos/${{ github.repository }}/actions/caches?per_page=100" --jq '.actions_caches[] | [.key, .ref, .created_at] | @tsv'
