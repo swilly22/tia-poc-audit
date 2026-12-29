@@ -1,2 +1,2 @@
 def f_1001(x):
-    return x + 1001
+    return x + 1001 + 0

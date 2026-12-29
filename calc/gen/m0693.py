@@ -1,2 +1,2 @@
 def f_0693(x):
-    return x + 693
+    return x + 693 + 0

@@ -1,2 +1,2 @@
 def f_1921(x):
-    return x + 1921
+    return x + 1921 + 0

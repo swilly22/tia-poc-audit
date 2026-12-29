@@ -1,2 +1,2 @@
 def f_1602(x):
-    return x + 1602
+    return x + 1602 + 0

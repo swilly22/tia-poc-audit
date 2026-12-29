@@ -1,2 +1,2 @@
 def f_1323(x):
-    return x + 1323
+    return x + 1323 + 0

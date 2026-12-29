@@ -1,2 +1,2 @@
 def f_1940(x):
-    return x + 1940
+    return x + 1940 + 0

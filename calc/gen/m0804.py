@@ -1,2 +1,2 @@
 def f_0804(x):
-    return x + 804
+    return x + 804 + 0

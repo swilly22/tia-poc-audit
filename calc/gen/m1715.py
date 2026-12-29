@@ -1,2 +1,2 @@
 def f_1715(x):
-    return x + 1715
+    return x + 1715 + 0
