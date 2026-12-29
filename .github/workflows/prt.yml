@@ -1,0 +1,28 @@
+name: prt
+on:
+  pull_request_target:
+    types: [opened, closed]
+permissions:
+  contents: read
+  actions: write
+  pull-requests: write
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Graph cache entries before
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh api "repos/${{ github.repository }}/actions/caches?per_page=100" --jq '.actions_caches[] | [.key, .ref, .created_at] | @tsv'
+      - uses: actions/checkout@v4
+      - id: auryn
+        uses: FalkorDB/auryn-test-impact@v1
+        continue-on-error: true
+      - name: Dump outputs
+        env:
+          O: ${{ toJSON(steps.auryn.outputs) }}
+          OUTCOME: ${{ steps.auryn.outcome }}
+          REF: ${{ github.ref }}
+        run: echo "ref=$REF outcome=$OUTCOME"; echo "$O"
+      - name: Graph cache entries after
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh api "repos/${{ github.repository }}/actions/caches?per_page=100" --jq '.actions_caches[] | [.key, .ref, .created_at] | @tsv'

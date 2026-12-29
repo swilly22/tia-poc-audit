@@ -1,0 +1,41 @@
+name: ro
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  readonly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}   # the PR branch itself, depth 1
+      - id: auryn
+        uses: FalkorDB/auryn-test-impact@v1
+        continue-on-error: true
+        with:
+          comment-artifact: true
+      - name: Dump outputs
+        env:
+          O: ${{ toJSON(steps.auryn.outputs) }}
+          OUTCOME: ${{ steps.auryn.outcome }}
+        run: |
+          echo "outcome=$OUTCOME"; echo "$O"
+          [ -z "${{ steps.auryn.outputs.tests-file }}" ] || cat "${{ steps.auryn.outputs.tests-file }}"
+  wide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: auryn
+        uses: FalkorDB/auryn-test-impact@v1
+        continue-on-error: true
+        with:
+          auryn-version: "1.14.1"
+          comment: false
+      - name: Dump outputs
+        env:
+          O: ${{ toJSON(steps.auryn.outputs) }}
+          OUTCOME: ${{ steps.auryn.outcome }}
+        run: |
+          echo "outcome=$OUTCOME"; echo "$O"
+          [ -z "${{ steps.auryn.outputs.tests-file }}" ] || cat "${{ steps.auryn.outputs.tests-file }}"
