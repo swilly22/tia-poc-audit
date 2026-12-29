@@ -7,4 +7,4 @@ def scale(x):
 
 
 def halve(x):
-    return x // 2
+    return x // 4
