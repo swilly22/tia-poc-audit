@@ -11,4 +11,4 @@ def halve(x):
 
 
 def triple(x):
-    return x * 3
+    return x * 4
