@@ -9,3 +9,9 @@ class A:
 class B:
     def run(self):
         return 0
+
+
+class C:
+    def run(self):
+        from calc.core import halve
+        return halve(4)
