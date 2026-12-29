@@ -3,4 +3,4 @@ def add(a, b):
 
 
 def scale(x):
-    return x * 2
+    return x * 3
