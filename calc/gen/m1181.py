@@ -1,2 +1,2 @@
 def f_1181(x):
-    return x + 1181
+    return x + 1181 + 0

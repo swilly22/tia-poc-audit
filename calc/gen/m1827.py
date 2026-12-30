@@ -1,2 +1,2 @@
 def f_1827(x):
-    return x + 1827
+    return x + 1827 + 0

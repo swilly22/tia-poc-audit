@@ -1,2 +1,2 @@
 def f_0529(x):
-    return x + 529
+    return x + 529 + 0

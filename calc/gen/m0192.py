@@ -1,2 +1,2 @@
 def f_0192(x):
-    return x + 192
+    return x + 192 + 0

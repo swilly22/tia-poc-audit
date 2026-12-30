@@ -1,2 +1,2 @@
 def f_0744(x):
-    return x + 744
+    return x + 744 + 0

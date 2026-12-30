@@ -1,2 +1,2 @@
 def f_0346(x):
-    return x + 346
+    return x + 346 + 0

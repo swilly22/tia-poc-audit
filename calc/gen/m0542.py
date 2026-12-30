@@ -1,2 +1,2 @@
 def f_0542(x):
-    return x + 542
+    return x + 542 + 0

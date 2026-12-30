@@ -1,2 +1,2 @@
 def f_1886(x):
-    return x + 1886
+    return x + 1886 + 0

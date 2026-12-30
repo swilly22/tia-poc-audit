@@ -1,2 +1,2 @@
 def f_1988(x):
-    return x + 1988
+    return x + 1988 + 0

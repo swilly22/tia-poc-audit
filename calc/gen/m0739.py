@@ -1,2 +1,2 @@
 def f_0739(x):
-    return x + 739
+    return x + 739 + 0

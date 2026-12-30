@@ -1,2 +1,2 @@
 def f_0257(x):
-    return x + 257
+    return x + 257 + 0

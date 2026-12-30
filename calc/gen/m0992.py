@@ -1,2 +1,2 @@
 def f_0992(x):
-    return x + 992
+    return x + 992 + 0

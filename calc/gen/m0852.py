@@ -1,2 +1,2 @@
 def f_0852(x):
-    return x + 852
+    return x + 852 + 0
